@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmony | A Wish for World Peace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --water-deep: #0077be;
+            --water-mid: #5d9cec;
+            --water-light: #a2d2ff;
+            --water-foam: #f0faff;
+            --text-color: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(180deg, #e0f7fa 0%, #b2ebf2 50%, #80deea 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Water Ripple Background Animation */
+        .ocean {
+            height: 5%;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            background: #01579b;
+            z-index: -1;
+        }
+
+        .wave {
+            background: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/85486/wave.svg') repeat-x;
+            position: absolute;
+            top: -198px;
+            width: 6400px;
+            height: 198px;
+            animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+            transform: translate3d(0, 0, 0);
+            opacity: 0.5;
+        }
+
+        .wave:nth-of-type(2) {
+            top: -175px;
+            animation: wave 7s cubic-bezier(0.36, 0.45, 0.63, 0.53) -.125s infinite, swell 7s ease -1.25s infinite;
+            opacity: 1;
+        }
+
+        @keyframes wave {
+            0% { margin-left: 0; }
+            100% { margin-left: -1600px; }
+        }
+
+        @keyframes swell {
+            0%, 100% { transform: translate3d(0, -25px, 0); }
+            50% { transform: translate3d(0, 5px, 0); }
+        }
+
+        /* Content Styles */
+        header {
+            text-align: center;
+            padding: 100px 20px 50px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #006064;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #00838f;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .quote-box {
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        #quote {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        #author {
+            font-weight: 500;
+            color: #0097a7;
+        }
+
+        .btn-wish {
+            margin-top: 30px;
+            padding: 15px 40px;
+            border: none;
+            background: #00acc1;
+            color: white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,172,193,0.3);
+        }
+
+        .btn-wish:hover {
+            background: #00838f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,172,193,0.4);
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float Up 4s infinite ease-in;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #006064;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>May Peace Prevail</h1>
+        <p class="subtitle">Floating on a tide of hope and global unity.</p>
+    </header>
+
+    <main class="container">
+        <div class="quote-box">
+            <p id="quote">"Peace begins with a smile."</p>
+            <p id="author">— Mother Teresa</p>
+        </div>
+        
+        <p style="margin-top: 20px; line-height: 1.6;">
+            Like drops in a vast ocean, our individual acts of kindness ripple outward, 
+            touching distant shores and calming the storms of conflict. 
+            Today, we send a wish for tranquility to every corner of the Earth.
+        </p>
+
+        <button class="btn-wish" onclick="createRipple()">Send a Wish for Peace</button>
+    </main>
+
+    <div class="ocean">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <footer>
+        <p>© 2023 | One World, One Heart, One Peace</p>
+    </footer>
+
+    <script>
+        const quotes = [
+            { text: "Peace begins with a smile.", author: "Mother Teresa" },
+            { text: "When the power of love overcomes the love of power, the world will know peace.", author: "Jimi Hendrix" },
+            { text: "Imagine all the people living life in peace. You may say I'm a dreamer, but I'm not the only one.", author: "John Lennon" },
+            { text: "Peace is not merely a distant goal that we seek, but a means by which we arrive at that goal.", author: "Martin Luther King Jr." },
+            { text: "An eye for an eye will only make the whole world blind.", author: "Mahatma Gandhi" },
+            { text: "Peace comes from within. Do not seek it without.", author: "Buddha" }
+        ];
+
+        function changeQuote() {
+            const quoteEl = document.getElementById('quote');
+            const authorEl = document.getElementById('author');
+            const random = quotes[Math.floor(Math.random() * quotes.length)];
+            
+            quoteEl.style.opacity = 0;
+            authorEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                quoteEl.innerText = `"${random.text}"`;
+                authorEl.innerText = `— ${random.author}`;
+                quoteEl.style.opacity = 1;
+                authorEl.style.opacity = 1;
+            }, 500);
+        }
+
+        function createRipple() {
+            // Change quote
+            changeQuote();
+
+            // Create bubbles animation
+            for(let i = 0; i < 10; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                
+                const size = Math.random() * 30 + 10 + 'px';
+                bubble.style.width = size;
+                bubble.style.height = size;
+                
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.bottom = '0';
+                bubble.style.animationDuration = Math.random() * 2 + 3 + 's';
+                bubble.style.animationDelay = Math.random() * 1 + 's';
+                
+                document.body.appendChild(bubble);
+                
+                setTimeout(() => {
+                    bubble.remove();
+                }, 5000);
+            }
+        }
+
+        // Initialize transition styles
+        document.getElementById('quote').style.transition = 'opacity 0.5s ease';
+        document.getElementById('author').style.transition = 'opacity 0.5s ease';
+    </script>
+</body>
+</html>
